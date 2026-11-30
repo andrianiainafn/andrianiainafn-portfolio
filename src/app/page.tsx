@@ -130,14 +130,6 @@ type Project = {
 
 const PROJECTS: Project[] = [
   {
-    title: "Sary",
-    cat: "client",
-    image: "/projects/sary.jpg",
-    tags: ["Next.js", "TypeScript", "PostgreSQL", "Prisma", "Tailwind CSS", "AWS S3"],
-    demoLink: "https://sary-pi.vercel.app/",
-    inProgress: true,
-  },
-  {
     title: "Dodoterla",
     cat: "client",
     image: "/projects/dodoterla.jpg",
@@ -154,11 +146,11 @@ const PROJECTS: Project[] = [
     stores: [{ kind: "play", href: "https://play.google.com/store/apps/details?id=app.myalfa.link" }],
   },
   {
-    title: "TransacTPE",
+    title: "Webradio.ai",
     cat: "client",
-    image: "/projects/transactpe.jpg",
-    tags: ["React", "Radix UI", "Node.js", "Express.js"],
-    demoLink: "https://e-deal.app/",
+    image: "/projects/webradio.jpg",
+    tags: ["Next.js", "TypeScript", "Prisma", "MySQL"],
+    demoLink: "https://webradio.ai/",
   },
   {
     title: "Idyll Immo",
@@ -168,11 +160,19 @@ const PROJECTS: Project[] = [
     demoLink: "https://www.idyllimmo.com/",
   },
   {
-    title: "Webradio.ai",
+    title: "Sary",
     cat: "client",
-    image: "/projects/webradio.jpg",
-    tags: ["Next.js", "TypeScript", "Prisma", "MySQL"],
-    demoLink: "https://webradio.ai/",
+    image: "/projects/sary.jpg",
+    tags: ["Next.js", "TypeScript", "PostgreSQL", "Prisma", "Tailwind CSS", "AWS S3"],
+    demoLink: "https://sary-pi.vercel.app/",
+    inProgress: true,
+  },
+  {
+    title: "TransacTPE",
+    cat: "client",
+    image: "/projects/transactpe.jpg",
+    tags: ["React", "Radix UI", "Node.js", "Express.js"],
+    demoLink: "https://e-deal.app/",
   },
   {
     title: "Tracklyst",
