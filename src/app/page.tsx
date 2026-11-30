@@ -125,9 +125,18 @@ type Project = {
   githubLink?: string;
   demoLink: string;
   stores?: { kind: "play" | "apk"; href: string }[];
+  inProgress?: boolean;
 };
 
 const PROJECTS: Project[] = [
+  {
+    title: "Sary",
+    cat: "client",
+    image: "/projects/sary.jpg",
+    tags: ["Next.js", "TypeScript", "PostgreSQL", "Prisma", "Tailwind CSS", "AWS S3"],
+    demoLink: "https://sary-pi.vercel.app/",
+    inProgress: true,
+  },
   {
     title: "Dodoterla",
     cat: "client",
@@ -1639,12 +1648,31 @@ export default function Home() {
                     >
                       {FILTER_CATS[lang].find((c) => c.key === p.cat)?.label ?? p.cat}
                     </span>
+                    <div style={{ position: "absolute", top: 12, right: 12, display: "flex", flexWrap: "wrap", justifyContent: "flex-end", gap: 6 }}>
+                    {p.inProgress && (
+                      <span
+                        style={{
+                          display: "inline-flex",
+                          alignItems: "center",
+                          gap: 6,
+                          fontFamily: "var(--font-mono)",
+                          fontSize: 10.5,
+                          letterSpacing: ".08em",
+                          textTransform: "uppercase",
+                          color: "#1c1917",
+                          background: "#fbbf24",
+                          border: "1px solid #f59e0b",
+                          padding: "5px 9px",
+                          borderRadius: 7,
+                        }}
+                      >
+                        <span aria-hidden="true" style={{ width: 6, height: 6, borderRadius: "50%", background: "#1c1917" }} />
+                        {t.projectInProgress}
+                      </span>
+                    )}
                     {p.stores && (
                       <span
                         style={{
-                          position: "absolute",
-                          top: 12,
-                          right: 12,
                           display: "inline-flex",
                           alignItems: "center",
                           gap: 6,
@@ -1666,6 +1694,7 @@ export default function Home() {
                         {t.projectMobileBadge}
                       </span>
                     )}
+                    </div>
                   </div>
                   <div style={{ padding: 22, display: "flex", flexDirection: "column", gap: 14, flex: 1 }}>
                     <h3 style={{ margin: 0, fontSize: 18.5, fontWeight: 600, letterSpacing: "-.02em" }}>{p.title}</h3>

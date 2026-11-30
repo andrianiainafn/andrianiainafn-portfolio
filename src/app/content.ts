@@ -61,6 +61,7 @@ export const UI: Record<Lang, Record<string, string>> = {
     projectGithub: "GitHub",
     projectDemo: "Démo",
     projectMobileBadge: "App mobile",
+    projectInProgress: "En cours",
     projectGooglePlay: "Google Play",
     projectApk: "Android (APK)",
     projectImageAltSuffix: " — capture d'écran",
@@ -133,6 +134,7 @@ export const UI: Record<Lang, Record<string, string>> = {
     projectGithub: "GitHub",
     projectDemo: "Demo",
     projectMobileBadge: "Mobile app",
+    projectInProgress: "In progress",
     projectGooglePlay: "Google Play",
     projectApk: "Android (APK)",
     projectImageAltSuffix: " — screenshot",
@@ -433,6 +435,8 @@ export const STACK_CATEGORY_LABELS: Record<Lang, Record<string, string>> = {
 
 export const PROJECT_DESCRIPTIONS: Record<Lang, Record<string, string>> = {
   fr: {
+    Sary:
+      "Album photo partagé pour mariages et événements familiaux : les invités scannent un QR code et envoient photos, vidéos et petits mots sans créer de compte. Mur photo en direct pendant la soirée, paiement en mobile money et envoi adapté aux connexions fragiles.",
     Dodoterla:
       "Plateforme de gestion de locations saisonnières à La Réunion : calendrier, réservations, arrivées et départs du jour, planning du ménage, partenaires, revenus et diffusion des annonces.",
     MyAlfa:
@@ -456,6 +460,8 @@ export const PROJECT_DESCRIPTIONS: Record<Lang, Record<string, string>> = {
       "Site vitrine d'une agence digitale : de l'idée à la mise en production, présentation des services et du savoir-faire de l'équipe.",
   },
   en: {
+    Sary:
+      "Shared photo album for weddings and family events: guests scan a QR code to send photos, videos, and short messages without creating an account. Live photo wall during the party, mobile money payments, and uploads built for unreliable connections.",
     Dodoterla:
       "Vacation rental management platform in Reunion Island: calendar, bookings, today's arrivals and departures, cleaning schedule, partners, revenue, and listing distribution.",
     MyAlfa:
