@@ -117,6 +117,15 @@ const STACK = [
   },
 ].map((c) => ({ ...c, count: String(c.items.length).padStart(2, "0") }));
 
+type StoreKind = "appstore" | "play" | "apk";
+
+const STORE_ICONS: Record<StoreKind, string> = {
+  appstore:
+    "M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701",
+  play: "M22.018 13.298l-3.919 2.218-3.515-3.493 3.543-3.521 3.891 2.202a1.49 1.49 0 0 1 0 2.594zM1.337.924a1.486 1.486 0 0 0-.112.568v21.017c0 .217.045.419.124.6l11.155-11.087L1.337.924zm12.207 10.065l3.258-3.238L3.45.195a1.466 1.466 0 0 0-.946-.179l11.04 10.973zm0 2.067l-11 10.933c.298.036.612-.016.906-.183l13.324-7.54-3.23-3.21z",
+  apk: "M18.4395 5.5586c-.675 1.1664-1.352 2.3318-2.0274 3.498-.0366-.0155-.0742-.0286-.1113-.043-1.8249-.6957-3.484-.8-4.42-.787-1.8551.0185-3.3544.4643-4.2597.8203-.084-.1494-1.7526-3.021-2.0215-3.4864a1.1451 1.1451 0 0 0-.1406-.1914c-.3312-.364-.9054-.4859-1.379-.203-.475.282-.7136.9361-.3886 1.5019 1.9466 3.3696-.0966-.2158 1.9473 3.3593.0172.031-.4946.2642-1.3926 1.0177C2.8987 12.176.452 14.772 0 18.9902h24c-.119-1.1108-.3686-2.099-.7461-3.0117-.7438-1.7962-1.8456-3.0657-2.6992-3.8438a9.0045 9.0045 0 0 0-1.3418-1.0234c.6734-1.1664 1.348-2.3328 2.0215-3.4993.3021-.5258.1458-1.1704-.2969-1.4688a1.0563 1.0563 0 0 0-.4746-.1679c-.3832-.0477-.778.1295-1.0234.5703zM6.5664 15.8203c.535 0 .9688.4337.9688.9688 0 .535-.4337.9687-.9688.9687-.535 0-.9687-.4337-.9687-.9687 0-.535.4337-.9688.9687-.9688zm10.8691 0c.535 0 .9688.4337.9688.9688 0 .535-.4337.9687-.9688.9687-.535 0-.9687-.4337-.9687-.9687 0-.535.4337-.9688.9687-.9688z",
+};
+
 type Project = {
   title: string;
   cat: string;
@@ -124,7 +133,7 @@ type Project = {
   tags: string[];
   githubLink?: string;
   demoLink: string;
-  stores?: { kind: "play" | "apk"; href: string }[];
+  stores?: { kind: StoreKind; href: string }[];
   inProgress?: boolean;
 };
 
@@ -135,7 +144,10 @@ const PROJECTS: Project[] = [
     image: "/projects/dodoterla.jpg",
     tags: ["React", "React Native", "Node.js", "Python", "Machine Learning", "scikit-learn", "Stripe", "Vercel"],
     demoLink: "https://www.dodoterla.re",
-    stores: [{ kind: "play", href: "https://play.google.com/store/apps/details?id=com.fanomezantsoana.dodoterlaapp" }],
+    stores: [
+      { kind: "appstore", href: "https://apps.apple.com/app/dodoterla/id6847065850" },
+      { kind: "play", href: "https://play.google.com/store/apps/details?id=com.fanomezantsoana.dodoterlaapp" },
+    ],
   },
   {
     title: "MyAlfa",
@@ -143,7 +155,10 @@ const PROJECTS: Project[] = [
     image: "/projects/myalfa.jpg",
     tags: ["Next.js", "React", "Vercel"],
     demoLink: "https://www.myalfa.app/",
-    stores: [{ kind: "play", href: "https://play.google.com/store/apps/details?id=app.myalfa.link" }],
+    stores: [
+      { kind: "appstore", href: "https://apps.apple.com/app/myalfa/id6841802810" },
+      { kind: "play", href: "https://play.google.com/store/apps/details?id=app.myalfa.link" },
+    ],
   },
   {
     title: "Webradio.ai",
@@ -1723,9 +1738,10 @@ export default function Home() {
                       style={{
                         display: "flex",
                         flexWrap: "wrap",
-                        columnGap: 18,
+                        alignItems: "center",
+                        columnGap: 12,
                         rowGap: 8,
-                        paddingTop: 6,
+                        paddingTop: 10,
                         borderTop: "1px solid var(--bd)",
                         marginTop: 4,
                         fontSize: 13.5,
@@ -1750,10 +1766,21 @@ export default function Home() {
                           target="_blank"
                           rel="noopener noreferrer"
                           className="pf-project-link"
-                          style={{ display: "inline-flex", alignItems: "center", gap: 6, color: "var(--accent2)" }}
+                          style={{
+                            display: "inline-flex",
+                            alignItems: "center",
+                            gap: 7,
+                            color: "var(--tx)",
+                            border: "1px solid var(--bd2)",
+                            borderRadius: 8,
+                            padding: "5px 10px",
+                            fontSize: 12.5,
+                          }}
                         >
-                          {store.kind === "play" ? t.projectGooglePlay : t.projectApk}{" "}
-                          <span style={{ fontFamily: "var(--font-mono)" }}>{store.kind === "apk" ? "↓" : "↗"}</span>
+                          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path d={STORE_ICONS[store.kind]} />
+                          </svg>
+                          {store.kind === "appstore" ? t.projectAppStore : store.kind === "play" ? t.projectGooglePlay : t.projectApk}
                         </a>
                       ))}
                       <a
